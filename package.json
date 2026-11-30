@@ -23,7 +23,7 @@
     "@types/node": "24.19.4",
     "@types/url-regex-safe": "1.0.2",
     "oxlint": "1.95.0",
-    "oxlint-tsgolint": "7.0.2008",
+    "oxlint-tsgolint": "7.0.2009",
     "typescript": "5.9.3",
     "wrangler": "4.167.0"
   },
