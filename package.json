@@ -10,7 +10,7 @@
     "lint:type": "tsc --noEmit"
   },
   "dependencies": {
-    "@langchain/core": "1.2.14",
+    "@langchain/core": "1.5.2",
     "@langchain/langgraph": "1.7.7",
     "@langchain/openai": "1.8.6",
     "dedent": "1.7.2",
