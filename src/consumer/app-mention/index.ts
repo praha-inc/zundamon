@@ -7,8 +7,8 @@ import { createSlackClient } from './helper/create-slack-client';
 import { getThreadMessages } from './helper/get-thread-messages';
 import { isRetryableError } from './helper/is-retryable-error';
 
-import type { AppMentionEvent } from './event';
 import type { Env } from '../../type/env';
+import type { AppMentionEvent } from './event';
 
 // wrangler.tomlのmax_retriesと合わせる
 const MAX_RETRIES = 3;

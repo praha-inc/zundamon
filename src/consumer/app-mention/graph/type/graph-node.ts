@@ -1,5 +1,5 @@
-import type { GraphInput } from './graph-input';
 import type { GraphContext } from '../graph-context';
+import type { GraphInput } from './graph-input';
 import type { RunnableInterface } from '@langchain/core/runnables';
 import type { LangGraphRunnableConfig } from '@langchain/langgraph';
 
