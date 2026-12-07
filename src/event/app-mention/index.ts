@@ -1,5 +1,5 @@
-import { getActionToken } from './helper/get-action-token';
 import { AppMentionEventSchema } from '../../consumer/app-mention/event';
+import { getActionToken } from './helper/get-action-token';
 
 import type { Env } from '../../type/env';
 import type { EventLazyHandler } from 'slack-edge';
