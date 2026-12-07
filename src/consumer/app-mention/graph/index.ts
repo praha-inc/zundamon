@@ -10,10 +10,10 @@ import { createModel } from '../helper/create-model';
 import { createSlackSearchTool } from '../tool/slack-search-tool';
 
 import type { GraphContext } from './graph-context';
+import type { AppMentionEvent } from '../event';
 import type { GraphInput } from './type/graph-input';
 import type { GraphProgressListener } from './type/graph-progress';
 import type { Env } from '../../../type/env';
-import type { AppMentionEvent } from '../event';
 import type { ServerTool, StructuredTool } from '@langchain/core/tools';
 import type { SlackAPIClient } from 'slack-edge';
 
