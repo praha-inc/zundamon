@@ -22,7 +22,7 @@
     "@tsconfig/strictest": "2.0.9",
     "@types/node": "26.6.11",
     "@types/url-regex-safe": "1.0.2",
-    "oxlint": "1.96.0",
+    "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
     "typescript": "7.0.2",
     "wrangler": "4.171.1"
