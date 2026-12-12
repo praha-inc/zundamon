@@ -5,7 +5,6 @@ export const AppMentionEventSchema = z.object({
   context: z.object({
     channel: z.string(),
     threadTs: z.string(),
-    replyTs: z.string(),
     bot: z.string(),
     token: z.string(),
     actionToken: z.string(),

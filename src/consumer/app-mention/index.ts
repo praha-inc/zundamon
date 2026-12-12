@@ -16,13 +16,13 @@ const MAX_RETRIES = 3;
 // 再試行の間隔は10秒、20秒、40秒と倍にしていく
 const RETRY_BASE_DELAY_SECONDS = 10;
 
-const THINKING_STATUS = '考え中なのだ…';
+const THINKING_TASK_TITLE = '考えるのだ';
 
-const RETRYING_STATUS = 'うまくいかなかったので、少し待ってからやり直すのだ…';
+const DEFAULT_TASK_TITLE = 'ツールを使うのだ';
 
-const TOOL_STATUSES: Record<string, string> = {
-  slack_search: 'Slackを検索中なのだ…',
-  web_search: 'Webを検索中なのだ…',
+const TASK_TITLES: Record<string, string> = {
+  slack_search: 'Slackを検索するのだ',
+  web_search: 'Webを検索するのだ',
 };
 
 export const appMentionEventHandler = async (
@@ -33,7 +33,6 @@ export const appMentionEventHandler = async (
   const reply = createReply(slackClient, {
     channel: message.body.context.channel,
     threadTs: message.body.context.threadTs,
-    placeholderTs: message.body.context.replyTs,
     recipientUserId: message.body.payload.user,
     recipientTeamId: message.body.payload.team,
   });
@@ -46,11 +45,11 @@ export const appMentionEventHandler = async (
       onProgress: async (progress) => {
         switch (progress.type) {
           case 'thinking': {
-            await reply.update(THINKING_STATUS);
+            await reply.startTask('thinking', THINKING_TASK_TITLE);
             break;
           }
           case 'tool-call': {
-            await reply.update(TOOL_STATUSES[progress.name] ?? THINKING_STATUS);
+            await reply.startTask(progress.name, TASK_TITLES[progress.name] ?? DEFAULT_TASK_TITLE);
             break;
           }
           case 'answer': {
@@ -65,7 +64,7 @@ export const appMentionEventHandler = async (
       getThreadMessages(slackClient, {
         channel: message.body.context.channel,
         threadTs: message.body.context.threadTs,
-        latest: message.body.context.replyTs,
+        latest: message.body.payload.ts,
       }),
       Promise.all(message.body.payload.images.map(async (image) => {
         const response = await fetch(image.url, {
@@ -103,7 +102,7 @@ export const appMentionEventHandler = async (
     console.error('Failed to answer the mention.', error);
 
     if (isRetryableError(error) && message.attempts <= MAX_RETRIES) {
-      await reply.fail(RETRYING_STATUS);
+      await reply.retry();
       message.retry({ delaySeconds: RETRY_BASE_DELAY_SECONDS * 2 ** (message.attempts - 1) });
       return;
     }

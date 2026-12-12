@@ -15,5 +15,5 @@ export const getActionToken = (payload: object): string => {
     return payload.assistant_thread.action_token;
   }
 
-  throw new Error('The action_token was not found in the event payload. Make sure "Agents & AI Apps" is enabled for the Slack app.');
+  throw new Error('The action_token was not found in the event payload. Make sure the Slack app is set up as an agent on the "Agent" page of its settings.');
 };

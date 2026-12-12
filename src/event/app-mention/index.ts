@@ -12,10 +12,19 @@ export const appMentionHandler: EventLazyHandler<'app_mention', Env> = async ({
   if (payload.edited) return;
 
   const actionToken = getActionToken(payload);
-  const response = await context.say({
-    text: '考え中なのだ…',
-    thread_ts: payload.thread_ts || payload.ts,
-  });
+  const threadTs = payload.thread_ts || payload.ts;
+
+  // 回答の生成はキューで行うため、受け付けたことがすぐに伝わるようにSlack標準のローディング表示を先に出しておく
+  // 表示は補助的なものなので、失敗しても回答の生成は続ける
+  try {
+    await context.client.agents.sessions.setStatus({
+      channel_id: payload.channel,
+      thread_ts: threadTs,
+      status: 'processing',
+    });
+  } catch (error) {
+    console.error('Failed to start the agent session.', error);
+  }
 
   const images = payload.files
     ?.filter((file) => file.mimetype.startsWith('image'))
@@ -28,8 +37,7 @@ export const appMentionHandler: EventLazyHandler<'app_mention', Env> = async ({
     type: 'app-mention',
     context: {
       channel: context.channelId,
-      threadTs: payload.thread_ts || payload.ts,
-      replyTs: response.message?.ts,
+      threadTs: threadTs,
       bot: context.botUserId,
       token: context.botToken,
       actionToken: actionToken,
