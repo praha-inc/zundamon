@@ -186,14 +186,14 @@ importers:
   .:
     dependencies:
       '@langchain/core':
-        specifier: 1.5.2
-        version: 1.5.2(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
+        specifier: 1.5.4
+        version: 1.5.4(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
       '@langchain/langgraph':
         specifier: 1.7.7
-        version: 1.7.7(@langchain/core@1.5.2(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(zod@4.6.7)
+        version: 1.7.7(@langchain/core@1.5.4(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(zod@4.6.7)
       '@langchain/openai':
         specifier: 1.8.6
-        version: 1.8.6(@langchain/core@1.5.2(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(undici@7.30.2)(ws@8.23.1)
+        version: 1.8.6(@langchain/core@1.5.4(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(undici@7.30.2)(ws@8.23.1)
       dedent:
         specifier: 1.7.2
         version: 1.7.2
@@ -692,8 +692,8 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@langchain/core@1.5.2':
-    resolution: {integrity: sha512-qWVSMSnLu/7VQP0vqGCO+rj62LYONOZw1Yhy7pfN7WTOhyx827FSANvexFYQs64Cq8j2dQg8GiGHcBKpnrrB2w==}
+  '@langchain/core@1.5.4':
+    resolution: {integrity: sha512-q2uxvUAa0jI/P7keD2jD+3862D34hQJca4nSYT2/hlobNsp9aW3yGsqhYUCq8QjmbVN1bwrb89JZOsXOMNh7og==}
     engines: {node: '>=20'}
 
   '@langchain/langgraph-checkpoint@1.2.3':
@@ -2278,7 +2278,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@langchain/core@1.5.2(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)':
+  '@langchain/core@1.5.4(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)':
     dependencies:
       '@cfworker/json-schema': 4.1.8
       '@standard-schema/spec': 1.1.0
@@ -2295,23 +2295,23 @@ snapshots:
       - openai
       - ws
 
-  '@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.2(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))':
+  '@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.4(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))':
     dependencies:
-      '@langchain/core': 1.5.2(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
+      '@langchain/core': 1.5.4(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
 
-  '@langchain/langgraph-sdk@1.17.1(@langchain/core@1.5.2(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))':
+  '@langchain/langgraph-sdk@1.17.1(@langchain/core@1.5.4(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))':
     dependencies:
-      '@langchain/core': 1.5.2(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
+      '@langchain/core': 1.5.4(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
       '@langchain/protocol': 0.0.21
       '@types/json-schema': 7.0.15
       p-queue: 9.3.5
       p-retry: 7.1.1
 
-  '@langchain/langgraph@1.7.7(@langchain/core@1.5.2(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(zod@4.6.7)':
+  '@langchain/langgraph@1.7.7(@langchain/core@1.5.4(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(zod@4.6.7)':
     dependencies:
-      '@langchain/core': 1.5.2(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
-      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.2(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))
-      '@langchain/langgraph-sdk': 1.17.1(@langchain/core@1.5.2(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))
+      '@langchain/core': 1.5.4(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
+      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.4(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))
+      '@langchain/langgraph-sdk': 1.17.1(@langchain/core@1.5.4(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))
       '@langchain/protocol': 0.0.21
       '@standard-schema/spec': 1.1.0
       zod: 4.6.7
@@ -2319,9 +2319,9 @@ snapshots:
       - react
       - react-dom
 
-  '@langchain/openai@1.8.6(@langchain/core@1.5.2(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(undici@7.30.2)(ws@8.23.1)':
+  '@langchain/openai@1.8.6(@langchain/core@1.5.4(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(undici@7.30.2)(ws@8.23.1)':
     dependencies:
-      '@langchain/core': 1.5.2(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
+      '@langchain/core': 1.5.4(openai@7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
       js-tiktoken: 1.0.21
       openai: 7.74.0(undici@7.30.2)(ws@8.23.1)(zod@4.6.7)
       zod: 4.6.7
