@@ -1,12 +1,15 @@
-import { SystemMessage } from '@langchain/core/messages';
+import { AIMessage, SystemMessage } from '@langchain/core/messages';
 import { concat } from '@langchain/core/utils/stream';
 import dedent from 'dedent';
 
 import type { GraphNode } from '../type/graph-node';
 import type { GraphProgressListener } from '../type/graph-progress';
+import type { ChatAnthropic } from '@langchain/anthropic';
 import type { BindToolsInput } from '@langchain/core/language_models/chat_models';
 import type { AIMessageChunk } from '@langchain/core/messages';
-import type { ChatOpenAI } from '@langchain/openai';
+
+// モデルが回答を断った時は本文が空や途中までになるため、代わりにこの文を回答として扱う
+const REFUSAL_ANSWER = '申し訳ありませんが、この内容にはお答えできません。';
 
 // 「最近」や「先週」のような相対的な日付を解釈できるように、曜日も含めて今日の日付を伝える
 const formatToday = (): string => {
@@ -17,7 +20,7 @@ const formatToday = (): string => {
 };
 
 export type CreateAgentNodeParameters = {
-  model: ChatOpenAI;
+  model: ChatAnthropic;
   tools: BindToolsInput[];
   onProgress: GraphProgressListener;
 };
@@ -57,6 +60,15 @@ export const createAgentNode = ({
 
       if (!response) {
         throw new Error('No response from the model');
+      }
+
+      // 断った場合もエラーにはならず、通常の応答として停止理由だけがrefusalになって返ってくる
+      if (response.response_metadata['finish_reason'] === 'refusal') {
+        return {
+          messages: [
+            new AIMessage(REFUSAL_ANSWER),
+          ],
+        };
       }
 
       for (const toolCall of response.tool_calls ?? []) {

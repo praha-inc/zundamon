@@ -1,6 +1,6 @@
 # ずんだもん
 
-ChatGPTを利用したSlackBotです。  
+Claudeを利用したSlackBotです。  
 親しみやすいキャラにしたかったので、ずんだもんにしました。
 
 ## 🤝 Contributing

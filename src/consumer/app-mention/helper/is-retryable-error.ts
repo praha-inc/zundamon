@@ -16,7 +16,7 @@ const isTransientStatus = (status: number): boolean => {
 // 何度実行しても失敗するエラーでモデルを呼び直さないように、時間を置けば解消する可能性のある障害だけを再試行の対象にする
 // GraphRecursionErrorやコンテキスト長の超過、Slackのブロックの上限超過などはここに該当しないため再試行しない
 export const isRetryableError = (error: unknown): boolean => {
-  // ChatOpenAIは内部で再試行した上で、レート制限やタイムアウトなど再試行で解消するエラーかどうかの印を付けている
+  // ChatAnthropicは内部で再試行した上で、レート制限や認証の失敗など一部のエラーに再試行で解消するかどうかの印を付けている
   const retryable = getRetryable(error);
   if (retryable !== undefined) return retryable;
 
@@ -29,7 +29,7 @@ export const isRetryableError = (error: unknown): boolean => {
     return TRANSIENT_SLACK_ERRORS.has(error.error);
   }
 
-  // OpenAIのAPIErrorのようにHTTPのステータスコードを持つエラー
+  // AnthropicのAPIErrorのようにHTTPのステータスコードを持つエラー
   if (error instanceof Error && 'status' in error && typeof error.status === 'number') {
     return isTransientStatus(error.status);
   }

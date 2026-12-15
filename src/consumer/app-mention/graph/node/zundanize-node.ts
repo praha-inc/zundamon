@@ -4,11 +4,11 @@ import dedent from 'dedent';
 
 import type { GraphNode } from '../type/graph-node';
 import type { GraphProgressListener } from '../type/graph-progress';
+import type { ChatAnthropic } from '@langchain/anthropic';
 import type { AIMessageChunk } from '@langchain/core/messages';
-import type { ChatOpenAI } from '@langchain/openai';
 
 export type CreateZundanizeNodeParameters = {
-  model: ChatOpenAI;
+  model: ChatAnthropic;
   onProgress: GraphProgressListener;
 };
 

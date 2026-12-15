@@ -33,8 +33,8 @@ export const createGraph = ({
   slackClient,
   onProgress,
 }: CreateGraphParameters): Graph => {
-  const mediumModel = createModel(env, env.OPENAI_MEDIUM_MODEL_NAME);
-  const smallModel = createModel(env, env.OPENAI_SMALL_MODEL_NAME);
+  const mediumModel = createModel(env, env.ANTHROPIC_MEDIUM_MODEL_NAME);
+  const smallModel = createModel(env, env.ANTHROPIC_SMALL_MODEL_NAME);
 
   const tools: StructuredTool[] = [
     createSlackSearchTool({

@@ -34,6 +34,6 @@ export type SlackSearchSelection = z.infer<typeof SlackSearchSelectionSchema>;
 
 export const createSlackSearchSelectChain = (model: BaseChatModel) => {
   return prompt.pipe(model.withStructuredOutput(SlackSearchSelectionSchema, {
-    name: 'slack_search_selection',
+    method: 'jsonSchema',
   }));
 };

@@ -3,12 +3,11 @@ import { AIMessage, HumanMessage, trimMessages } from '@langchain/core/messages'
 import type { ThreadMessage } from './get-thread-messages';
 import type { BaseMessage } from '@langchain/core/messages';
 
-// GPT-6.1は入力が272Kトークンを超えるとリクエスト全体が割増料金になるため、
-// システムプロンプトや画像、ツールの実行結果を含めても超えないように余裕を持たせる
+// 会話履歴が長いほど入力の料金と応答までの時間が増えるため、モデルのコンテキストウィンドウ(1Mトークン)よりも小さい上限を設ける
 const MAX_HISTORY_TOKENS = 200_000;
 
-// tiktokenで数えるとWorkersのメモリとCPU時間を大きく消費するため、文字数をトークン数の近似値として使う
-// 日本語は1文字あたり1トークン未満になることが多いため、トークン数は多めに見積もられる
+// 正確なトークン数はAPIに問い合わせないと分からないため、文字数をトークン数の近似値として使う
+// 実際のトークン数が文字数を上回っても、コンテキストウィンドウには収まるだけの余裕がある
 const countTokens = (messages: BaseMessage[]): number => {
   return messages.reduce((sum, message) => sum + message.text.length, 0);
 };
@@ -33,6 +32,8 @@ export const createMessages = async ({
   const replies = history
     // 今回のメンションは画像と合わせて別のメッセージとして渡すため、会話履歴からは除外する
     .filter((message) => message.ts !== mention.ts)
+    // 本文が空のメッセージはAPIに拒否されるため、ボット自身の発言で本文が無いものは除外する
+    .filter((message) => message.userId !== botUserId || message.text.trim() !== '')
     .map((message) => {
       if (message.userId === botUserId) {
         return new AIMessage(message.text);
@@ -46,6 +47,8 @@ export const createMessages = async ({
       maxTokens: MAX_HISTORY_TOKENS,
       tokenCounter: countTokens,
       strategy: 'last',
+      // 会話はユーザーの発言から始まっている必要があるため、古い履歴を削った結果がボットの発言から始まらないようにする
+      startOn: 'human',
     }),
     new HumanMessage({
       content: [
@@ -57,7 +60,6 @@ export const createMessages = async ({
           type: 'image_url',
           image_url: {
             url: base64,
-            detail: 'high',
           },
         })),
       ],
