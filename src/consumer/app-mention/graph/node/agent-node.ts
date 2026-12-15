@@ -27,9 +27,7 @@ export const createAgentNode = ({
   tools,
   onProgress,
 }: CreateAgentNodeParameters): GraphNode => {
-  const modelWithTools = model.bindTools(tools, {
-    include: ['code_interpreter_call.outputs'],
-  });
+  const modelWithTools = model.bindTools(tools);
 
   return {
     name: 'agent',

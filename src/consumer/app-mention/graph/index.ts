@@ -1,6 +1,5 @@
 import { END, MessagesAnnotation, START, StateGraph } from '@langchain/langgraph';
 import { toolsCondition } from '@langchain/langgraph/prebuilt';
-import { tools } from '@langchain/openai';
 
 import { createModel } from '../helper/create-model';
 import { createSlackSearchTool } from '../tool/slack-search-tool';
@@ -14,7 +13,7 @@ import type { AppMentionEvent } from '../event';
 import type { GraphContext } from './graph-context';
 import type { GraphInput } from './type/graph-input';
 import type { GraphProgressListener } from './type/graph-progress';
-import type { ServerTool, StructuredTool } from '@langchain/core/tools';
+import type { StructuredTool } from '@langchain/core/tools';
 import type { SlackAPIClient } from 'slack-edge';
 
 export type CreateGraphParameters = {
@@ -37,7 +36,7 @@ export const createGraph = ({
   const mediumModel = createModel(env, env.OPENAI_MEDIUM_MODEL_NAME);
   const smallModel = createModel(env, env.OPENAI_SMALL_MODEL_NAME);
 
-  const clientTools: StructuredTool[] = [
+  const tools: StructuredTool[] = [
     createSlackSearchTool({
       model: smallModel,
       slackClient,
@@ -47,12 +46,8 @@ export const createGraph = ({
     }),
   ];
 
-  const serverTools: ServerTool[] = [
-    tools.codeInterpreter(),
-  ];
-
-  const agentNode = createAgentNode({ model: mediumModel, tools: [...clientTools, ...serverTools], onProgress });
-  const toolNode = createToolNode({ tools: clientTools });
+  const agentNode = createAgentNode({ model: mediumModel, tools, onProgress });
+  const toolNode = createToolNode({ tools });
   const zundanizeNode = createZundanizeNode({ model: smallModel, onProgress });
 
   return new StateGraph(MessagesAnnotation, GraphContextSchema)
