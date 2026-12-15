@@ -48,7 +48,6 @@ export const createGraph = ({
   ];
 
   const serverTools: ServerTool[] = [
-    tools.webSearch(),
     tools.codeInterpreter(),
   ];
 

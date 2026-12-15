@@ -177,7 +177,7 @@ export const createReply = (
 
   return {
     startTask: async (key, title) => {
-      // Web検索の進捗のように同じ通知が続けて届くことがあるため、実行中のタスクと同じなら何もしない
+      // 同じツールが続けて呼ばれた時のように同じ通知が続けて届くことがあるため、実行中のタスクと同じなら何もしない
       if (!isStreamable() || activeTask?.key === key) return;
 
       settleTask();

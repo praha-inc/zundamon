@@ -22,7 +22,6 @@ const DEFAULT_TASK_TITLE = 'ツールを使うのだ';
 
 const TASK_TITLES: Record<string, string> = {
   slack_search: 'Slackを検索するのだ',
-  web_search: 'Webを検索するのだ',
 };
 
 export const appMentionEventHandler = async (
