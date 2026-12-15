@@ -169,6 +169,8 @@ export const createReply = (
       thread_ts: threadTs,
       text: text,
       blocks: [{ type: 'markdown', text }],
+      unfurl_links: false,
+      unfurl_media: false,
     });
     /* oxlint-enable unicorn/require-post-message-target-origin */
   };
