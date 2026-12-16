@@ -2,6 +2,7 @@ import { END, MessagesAnnotation, START, StateGraph } from '@langchain/langgraph
 import { toolsCondition } from '@langchain/langgraph/prebuilt';
 
 import { createModel } from '../helper/create-model';
+import { createBigQueryTools } from '../tool/bigquery-tools';
 import { createSlackSearchTool } from '../tool/slack-search-tool';
 import { GraphContextSchema } from './graph-context';
 import { createAgentNode } from './node/agent-node';
@@ -25,16 +26,25 @@ export type CreateGraphParameters = {
 
 export type Graph = {
   invoke: (input: GraphInput, options: { context: GraphContext }) => Promise<GraphInput>;
+  // BigQueryのMCPサーバーとの接続を閉じる
+  close: () => Promise<void>;
 };
 
-export const createGraph = ({
+export const createGraph = async ({
   env,
   event,
   slackClient,
   onProgress,
-}: CreateGraphParameters): Graph => {
+}: CreateGraphParameters): Promise<Graph> => {
   const mediumModel = createModel(env, env.ANTHROPIC_MEDIUM_MODEL_NAME);
   const smallModel = createModel(env, env.ANTHROPIC_SMALL_MODEL_NAME);
+
+  const bigQuery = await createBigQueryTools({
+    env,
+    slackClient,
+    channel: event.context.channel,
+    userId: event.payload.user,
+  });
 
   const tools: StructuredTool[] = [
     createSlackSearchTool({
@@ -44,13 +54,14 @@ export const createGraph = ({
       channel: event.context.channel,
       threadTs: event.context.threadTs,
     }),
+    ...bigQuery.tools,
   ];
 
   const agentNode = createAgentNode({ model: mediumModel, tools, onProgress });
   const toolNode = createToolNode({ tools });
   const zundanizeNode = createZundanizeNode({ model: smallModel, onProgress });
 
-  return new StateGraph(MessagesAnnotation, GraphContextSchema)
+  const graph = new StateGraph(MessagesAnnotation, GraphContextSchema)
     .addNode(agentNode.name, agentNode.action)
     .addNode(toolNode.name, toolNode.action)
     .addNode(zundanizeNode.name, zundanizeNode.action)
@@ -62,4 +73,9 @@ export const createGraph = ({
     .addEdge(toolNode.name, agentNode.name)
     .addEdge(zundanizeNode.name, END)
     .compile();
+
+  return {
+    invoke: async (input, options) => await graph.invoke(input, options),
+    close: bigQuery.close,
+  };
 };

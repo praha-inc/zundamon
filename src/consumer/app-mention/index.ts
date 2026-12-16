@@ -9,6 +9,7 @@ import { isRetryableError } from './helper/is-retryable-error';
 
 import type { Env } from '../../type/env';
 import type { AppMentionEvent } from './event';
+import type { Graph } from './graph';
 
 // wrangler.tomlのmax_retriesと合わせる
 const MAX_RETRIES = 3;
@@ -22,6 +23,13 @@ const DEFAULT_TASK_TITLE = 'ツールを使うのだ';
 
 const TASK_TITLES: Record<string, string> = {
   slack_search: 'Slackを検索するのだ',
+  bigquery_list_dataset_ids: 'BigQueryのデータを探すのだ',
+  bigquery_get_dataset_info: 'BigQueryのデータを探すのだ',
+  bigquery_list_table_ids: 'BigQueryのデータを探すのだ',
+  bigquery_get_table_info: 'BigQueryのテーブルを調べるのだ',
+  bigquery_execute_sql_readonly: 'BigQueryでクエリを実行するのだ',
+  bigquery_get_job: 'BigQueryの結果を取得するのだ',
+  bigquery_get_query_results: 'BigQueryの結果を取得するのだ',
 };
 
 export const appMentionEventHandler = async (
@@ -36,8 +44,10 @@ export const appMentionEventHandler = async (
     recipientTeamId: message.body.payload.team,
   });
 
+  let graph: Graph | undefined;
+
   try {
-    const graph = createGraph({
+    graph = await createGraph({
       env,
       slackClient,
       event: message.body,
@@ -108,5 +118,7 @@ export const appMentionEventHandler = async (
 
     await reply.fail('エラーが発生したっぽいのだ。。。');
     message.ack();
+  } finally {
+    await graph?.close();
   }
 };

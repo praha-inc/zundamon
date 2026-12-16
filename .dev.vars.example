@@ -1,7 +1,19 @@
+# Slackの署名検証とBotトークン
 SLACK_SIGNING_SECRET=secret
 SLACK_BOT_TOKEN=token
 SLACK_LOGGING_LEVEL=DEBUG
+
+# AnthropicのAPIキーとモデル名
 ANTHROPIC_API_KEY=key
 ANTHROPIC_MEDIUM_MODEL_NAME=claude-opus-5-5
 ANTHROPIC_SMALL_MODEL_NAME=claude-haiku-5-5
 ANTHROPIC_BASE_URL=https://api.anthropic.com
+
+# BigQueryのツールを使う時だけ設定する（READMEの「BigQuery」を参照）
+#BIGQUERY_PROJECT_ID=project-id
+#GOOGLE_WORKLOAD_IDENTITY_PROVIDER=projects/123456789012/locations/global/workloadIdentityPools/pool-id/providers/provider-id
+#GOOGLE_SERVICE_ACCOUNT_EMAIL=service-account@project-id.iam.gserviceaccount.com
+#GOOGLE_OIDC_ISSUER=https://issuer.example.com
+#GOOGLE_OIDC_SUBJECT=bot
+#GOOGLE_OIDC_KEY_ID=key-1
+#GOOGLE_OIDC_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----"
