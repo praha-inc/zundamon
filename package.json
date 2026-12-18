@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@langchain/anthropic": "1.6.9",
-    "@langchain/core": "1.5.4",
+    "@langchain/core": "1.5.5",
     "@langchain/langgraph": "1.8.0",
     "@langchain/mcp-adapters": "2.0.3",
     "dedent": "1.7.2",
